@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MedSênior – Rede Rio de Janeiro</title>
+<link href="assets/img/logos/logo-med-senior.png" rel="icon" type="image/png"/>
+<meta content="Plano de Saúde MedSênior no Rio de Janeiro: cuidado humanizado, atendimento voltado à melhor idade e rede hospitalar credenciada conforme o plano." name="description"/>
+<style>
+    :root{--accent:#129f83;--porto:#129f83;--footer:#129f83;--ink:#1f2937;--muted:#4b5563}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#111827;background:#fff;padding-top:70px}
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    .site-header{background:#fff;border-bottom:1px solid #eee;position:fixed;top:0;left:0;right:0;z-index:100000}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:70px}
+    .logo img{height:50px;width:auto;display:block}
+    .nav ul{list-style:none;display:flex;gap:20px;align-items:center}
+    .nav a{font-size:16px;color:#333;transition:color .2s}
+    .nav a:hover{color:var(--accent)}
+    .btn-cta{background:var(--accent);color:#fff !important;padding:10px 18px;border-radius:8px;font-weight:700}
+    .menu-toggle{display:none;font-size:28px;background:none;border:none;cursor:pointer}
+    @media (max-width:768px){
+      .nav{position:absolute;top:70px;left:0;width:100%;background:#fff;display:none;flex-direction:column;border-top:1px solid #eee}
+      .nav ul{flex-direction:column;gap:0}
+      .nav li{width:100%;text-align:center;border-bottom:1px solid #eee}
+      .nav a{display:block;padding:15px}
+      .nav.active{display:flex}
+      .menu-toggle{display:block}
+    }
+
+    /* Hero */
+    .hero-cover{position:relative;width:100%;min-height:100vh;overflow:hidden;background:#fff}
+    .hero-cover__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    @media (max-width:768px){
+      .hero-cover{min-height:60vh}
+      .hero-cover__img{object-position:center top}
+    }
+
+    /* Destaques */
+    .features-section{background:#fff;padding:36px 20px;border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9}
+    .features-container{max-width:1100px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){.features-container{grid-template-columns:1fr}}
+    .feature-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.05);padding:18px 16px;display:grid;gap:6px}
+    .feature-card h3{font-size:18px;font-weight:800;color:#000}
+    .feature-card p{font-size:14px;color:#6b7280;line-height:1.55}
+
+    /* DIFERENCIAIS */
+    .difs-wrap{max-width:1200px;margin-inline:auto;padding:48px 20px}
+    .difs-title{font-weight:800; font-size: clamp(22px, 2.8vw, 36px); text-align:center; color:#143d2b; margin: 0 0 28px}
+    .difs-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:stretch}
+    @media (max-width: 1100px){.difs-grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width: 640px){.difs-grid{grid-template-columns:repeat(2,1fr)}}
+    .dif-card{position:relative;border-radius:16px;padding:22px 18px 20px;display:flex;flex-direction:column;justify-content:center;min-height:140px;box-shadow:0 8px 18px rgba(0,0,0,.06)}
+    .dif-badge{position:absolute;inset:auto auto calc(100% - 14px) -14px;width:44px;height:44px;border-radius:50%;background:#2BB673;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+    .dif-badge svg{width:22px;height:22px;fill:white;opacity:.95}
+    .dif-purple{ background: #6A2C91; color:#fff }
+    .dif-greenD{ background: #2B6E54; color:#fff }
+    .dif-lime{ background: #9AD03B; color:#113 }
+    .dif-kicker{font-weight:700; letter-spacing:.04em; font-size:14px}
+    .dif-big{font-weight:800; font-size: clamp(38px, 6vw, 56px); line-height: .9}
+    .dif-label{font-weight:700; font-size: clamp(13px, 2.3vw, 16px); letter-spacing:.02em}
+    .dif-sub{font-weight:600; font-size:12px; opacity:.92}
+    .difs-cta{display:flex;justify-content:center;margin-top:26px}
+    .difs-btn{appearance:none;border:0;background:#9AD03B;color:#164218;font-weight:800;border-radius:999px;padding:16px 26px;cursor:pointer;box-shadow:0 10px 18px rgba(154,208,59,.32);transition:transform .15s ease, box-shadow .15s ease}
+    .difs-btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(154,208,59,.42)}
+
+    /* Serviços (carrossel principal) */
+    .plans-section{background:#f5f6f8;padding:28px 0 42px}
+    .plans-container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .plans-slider{position:relative}
+    .track{ display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - 80px); gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch; padding:6px 40px; }
+    .track::-webkit-scrollbar{height:10px}
+    .track::-webkit-scrollbar-thumb{background:#d5d6da;border-radius:8px}
+    .track.is-autoplay{scroll-snap-type:none;scrollbar-width:none;-ms-overflow-style:none}
+    .track.is-autoplay::-webkit-scrollbar{display:none}
+    .slide{scroll-snap-align:start}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 6px 12px rgba(0,0,0,.06);overflow:hidden}
+    .card-img{width:100%;height:160px;object-fit:cover;display:block}
+    .card-body{padding:16px 18px 14px}
+    .card-title{font-size:18px;font-weight:800;color:#263238;margin-bottom:6px}
+    .card-text{font-size:14px;line-height:1.55;color:#5b6470;min-height:76px}
+    .card-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;font-size:14px;color:var(--accent)}
+    .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:999px;border:1px solid #e0e0e0;background:#fff;display:grid;place-items:center;cursor:pointer}
+    .nav-btn.prev{left:8px}.nav-btn.next{right:8px}
+    .dots{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px}
+    .dot{width:10px;height:10px;border-radius:999px;background:#d2d4d9;border:none;cursor:pointer}
+    .dot[aria-selected="true"]{background:#334155}
+    @media (min-width:992px){.track{grid-auto-columns:calc((100% - 80px) / 3)}.card-img{height:150px}}
+    @media (min-width:640px) and (max-width:991px){.track{grid-auto-columns:calc((100% - 80px) / 2)}}
+    @media (max-width:639px){.plans-section .track{grid-auto-columns:85%; padding:6px 16px; gap:12px}.plans-section .card-img{height:180px}}
+
+    /* Rede / Hospitais */
+    .rede-section{background:#f9fafb;padding:50px 20px 40px}
+    .rede-container{max-width:1100px;margin:0 auto}
+    .rede-title{font-size:28px;font-weight:800;color:#1f2937;margin-bottom:12px;text-align:center}
+    .rede-title::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin:10px auto 0;border-radius:3px}
+    .rede-desc{font-size:16px;color:#4b5563;max-width:800px;margin:0 auto 22px;line-height:1.6;text-align:center}
+    .side-hospitals{padding:12px 0 6px}
+    .side-hospitals__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 4px}
+    .sh-btn{width:34px;height:34px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:var(--porto);font-size:18px;cursor:pointer}
+    .side-hospitals__track{ display:grid;grid-auto-flow:column;grid-auto-columns:280px;gap:12px; overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch; padding:6px 2px; }
+    .side-hospitals__track.is-autoplay{scroll-snap-type:none;scrollbar-width:none;-ms-overflow-style:none}
+    .side-hospitals__track.is-autoplay::-webkit-scrollbar{display:none}
+    .sh-card{scroll-snap-align:start;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 6px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;min-height:160px}
+    .sh-card__img{width:100%;height:120px;object-fit:contain;object-position:center;background:#f0fdfa}
+    .sh-card__body{padding:14px 14px 12px}
+    .sh-card__body h3{font:800 16px/1.2 system-ui,Roboto,Arial;color:var(--porto);margin:0 0 8px}
+    .sh-card__body p{font:400 13px/1.45 system-ui,Roboto,Arial;color:#475569;margin:0}
+    @media(max-width:640px){.side-hospitals__track{grid-auto-columns:78vw}}
+
+    /* Capitais / Regiões (cards 2 colunas) */
+    .capitais-section{background:#ffffff;padding:28px 20px;border-top:1px solid #eef2f7;border-bottom:1px solid #eef2f7}
+    .capitais-container{max-width:1100px;margin:0 auto}
+    .capitais-title{font-weight:800;font-size:24px;color:#1f2937;text-align:center;margin:0 0 6px}
+    .capitais-sub{font-size:15px;color:#64748b;text-align:center;max-width:760px;margin:6px auto 18px}
+    .capitais-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:800px){.capitais-grid{grid-template-columns:1fr}}
+    .cap-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.05);padding:16px 16px 14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+    .cap-left{display:flex;flex-direction:column;gap:6px}
+    .cap-city{font-weight:900;color:#0b4b3b;font-size:18px;letter-spacing:.2px}
+    .cap-desc{color:#475569;font-size:14px;line-height:1.5}
+    .cap-cta{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 14px;border-radius:10px;background:#129f83;color:#fff;font-weight:800;border:none;text-decoration:none;box-shadow:0 4px 10px rgba(18,159,131,.25);transition:transform .15s ease, box-shadow .15s ease}
+    .cap-cta:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(18,159,131,.35)}
+
+    /* Form + Footer */
+    .quote-section{background:#fff;padding:40px 20px;display:flex;justify-content:center;align-items:center}
+    .quote-form{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:20px;max-width:400px;width:100%}
+    .quote-form label{display:block}
+    .quote-form input[type="text"], .quote-form input[type="tel"], .quote-form input[type="email"], .quote-form input[type="number"], .quote-form textarea{
+      width:100%; border:1px solid #e5e7eb; border-radius:8px; padding:12px 12px; font-size:15px; background:#fff; outline:none; transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .quote-form input:focus, .quote-form textarea:focus{
+      border-color:#129f83; box-shadow:0 0 0 3px rgba(18,159,131,.15);
+    }
+    .quote-form fieldset.radio-inline{
+      border:none; padding:0; margin:4px 0 0; display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    }
+    .quote-form fieldset.radio-inline legend{
+      font-weight:700; color:#1f2937; margin-bottom:6px; width:100%;
+    }
+    .quote-form .radio-option{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:#374151}
+    .quote-form .btn-submit{
+      appearance:none; border:0; width:100%; padding:14px 18px; border-radius:12px; background:linear-gradient(135deg,#12a287,#0f8a72); color:#fff; font-weight:800; font-size:16px; letter-spacing:.02em; box-shadow:0 10px 18px rgba(18,159,131,.28); cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .quote-form .btn-submit:hover{transform:translateY(-1px);box-shadow:0 14px 24px rgba(18,159,131,.36);filter:brightness(1.02)}
+    .quote-form .btn-submit:active{transform:translateY(0);box-shadow:0 8px 16px rgba(18,159,131,.28)}
+    .quote-form .btn-submit:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(18,159,131,.18), 0 10px 18px rgba(18,159,131,.28)}
+
+    .site-footer{background:var(--footer);color:#fff;padding:28px 20px}
+    .footer-container{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center}
+    @media(min-width:768px){.footer-container{flex-direction:row;justify-content:space-between;text-align:left}}
+    .footer-logos{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .footer-logo{max-height:60px;width:auto;object-fit:contain;display:block}
+    .footer-logo.white{filter:brightness(0) invert(1) saturate(0) brightness(120%);}
+
+    .whatsapp-button{position:fixed;bottom:20px;right:20px;z-index:1000;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;justify-content:center;align-items:center;box-shadow:0 4px 8px rgba(0,0,0,.2)}
+    @media (max-width:420px){
+      .quote-section{padding:28px 16px}
+      .quote-form{padding:16px}
+    }
+  
+    /* Hero com formulário */
+    .hero-cover::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg, rgba(7,34,28,.52) 0%, rgba(7,34,28,.18) 38%, rgba(7,34,28,.08) 100%);
+      z-index:1;
+      pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      max-width:1200px;
+      min-height:100vh;
+      margin:0 auto;
+      padding:110px 20px 40px;
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+    }
+    .hero-glass-form{
+      width:min(100%, 430px);
+      background:rgba(255,255,255,.18);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.24);
+      border-radius:22px;
+      box-shadow:0 18px 42px rgba(0,0,0,.18);
+      padding:22px;
+      color:#fff;
+    }
+    .hero-glass-form h2{
+      font-size:28px;
+      line-height:1.15;
+      margin:0 0 8px;
+      color:#fff;
+    }
+    .hero-glass-form p{
+      margin:0 0 14px;
+      color:rgba(255,255,255,.9);
+      font-size:14px;
+      line-height:1.55;
+    }
+    .hero-glass-form input,
+    .hero-glass-form textarea{
+      width:100%;
+      border:1px solid rgba(255,255,255,.28);
+      background:rgba(255,255,255,.14);
+      color:#fff;
+      border-radius:12px;
+      padding:12px 14px;
+      outline:none;
+      font-size:14px;
+    }
+    .hero-glass-form input::placeholder,
+    .hero-glass-form textarea::placeholder{
+      color:rgba(255,255,255,.78);
+    }
+    .hero-glass-form input:focus,
+    .hero-glass-form textarea:focus{
+      border-color:rgba(255,255,255,.48);
+      box-shadow:0 0 0 3px rgba(255,255,255,.12);
+    }
+    .hero-glass-form .hero-form-grid{
+      display:grid;
+      gap:10px;
+    }
+    .hero-glass-form .hero-btn{
+      appearance:none;
+      border:0;
+      width:100%;
+      padding:14px 18px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#12a287,#0f8a72);
+      color:#fff;
+      font-weight:800;
+      font-size:15px;
+      cursor:pointer;
+      box-shadow:0 12px 22px rgba(18,159,131,.30);
+      margin-top:4px;
+    }
+    .hero-glass-form .hero-mini{
+      font-size:12px;
+      color:rgba(255,255,255,.82);
+      margin-top:8px;
+    }
+    @media (max-width:768px){
+      .hero-inner{
+        min-height:60vh;
+        justify-content:center;
+        align-items:flex-end;
+        padding:90px 14px 24px;
+      }
+      .hero-glass-form{
+        width:100%;
+        padding:18px;
+        border-radius:18px;
+      }
+      .hero-glass-form h2{font-size:24px}
+      .hero-cover::after{
+        background:linear-gradient(180deg, rgba(7,34,28,.22) 0%, rgba(7,34,28,.55) 100%);
+      }
+    }
+
+    /* Galeria de imagens */
+    .gallery-section{
+      background:#fff;
+      padding:42px 20px 18px;
+    }
+    .gallery-container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .gallery-title{
+      font-size:28px;
+      font-weight:800;
+      color:#143d2b;
+      text-align:center;
+      margin:0 0 10px;
+    }
+    .gallery-desc{
+      max-width:760px;
+      margin:0 auto 24px;
+      text-align:center;
+      color:#64748b;
+      line-height:1.6;
+      font-size:15px;
+    }
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .gallery-card{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 10px 24px rgba(0,0,0,.06);
+    }
+    .gallery-card img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+    }
+    @media (max-width:900px){
+      .gallery-grid{grid-template-columns:1fr}
+    }
+
+    /* Placeholder de imagem da rede credenciada */
+    .sh-card__photo{
+      height:150px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#eef8f5,#f7fbfa);
+      border-bottom:1px dashed #cfe7de;
+      color:#4d6a63;
+      text-align:center;
+      padding:16px;
+      font-size:13px;
+      line-height:1.5;
+      font-weight:700;
+    }
+    .photo-note{
+      display:block;
+      font-size:12px;
+      font-weight:600;
+      color:#6b7f79;
+      margin-top:8px;
+    }
+    .photo-note{
+      display:block;
+      font-size:12px;
+      font-weight:500;
+      opacity:.86;
+      margin-top:6px;
+    }
+
+    /* CTA de atendimento */
+    .capitais-cta{
+      display:flex;
+      justify-content:center;
+      margin:14px 0 22px;
+    }
+    .capitais-cta .cap-cta{
+      min-width:240px;
+    }
+</style>
+<!-- Meta Pixel Code (mantido) -->
+<script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1492241385154126');
+    fbq('track', 'PageView');
+  </script>
+<noscript><img height="1" src="https://www.facebook.com/tr?id=1492241385154126&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KN5YRWDDTY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KN5YRWDDTY');
+</script>
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<a aria-label="Ir para o topo" class="logo" href="#topo">
+<img alt="Logo MedSênior" decoding="async" height="50" loading="eager" src="assets/img/logos/logo-med-senior.png" width="220"/>
+</a>
+<button aria-label="Abrir Menu" class="menu-toggle">☰</button>
+<nav aria-label="Navegação principal" class="nav">
+<ul>
+<li><a href="#contratar">Contratar</a></li>
+<li><a href="#planos">Especialidades</a></li>
+<li><a href="#cobertura">Rede RJ</a></li>
+<li><a class="btn-cta" href="#cta-whats" rel="noopener">Cotar Plano</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<!-- HERO -->
+<section aria-label="Hero do site" class="hero-cover" id="topo" role="banner"><img alt="Banner MedSênior – Rede Rio de Janeiro" class="hero-cover__img" decoding="async" height="1200" loading="eager" src="assets/img/banners/banner-medsenior.png" width="2000"/>
+<div class="hero-inner">
+<div class="hero-glass-form">
+<h2>Solicite sua cotação MedSênior</h2>
+<p>Atendimento consultivo no Rio de Janeiro com foco em rede credenciada, cuidado continuado e apoio especializado para a melhor idade.</p>
+<form class="hero-form-grid" id="heroCotacaoForm" novalidate="">
+<input name="nome" placeholder="Nome completo *" required="" type="text"/>
+<input name="whatsapp" placeholder="WhatsApp *" required="" type="tel"/>
+<input name="email" placeholder="E-mail *" required="" type="email"/>
+<textarea name="observacoes" placeholder="Conte um pouco do que você procura" rows="3"></textarea>
+<button class="hero-btn" type="submit">Solicitar cotação</button>
+</form>
+<div class="hero-mini">Consultor autorizado • Jonatas Barbosa</div>
+</div>
+</div>
+</section><section aria-labelledby="diferenciais" class="difs-wrap">
+<h2 class="difs-title" id="diferenciais">Diferenciais <span style="color:#2BB673">MedSênior</span></h2>
+<div class="difs-grid" role="list">
+<article aria-label="Plano exclusivo para 49+ anos" class="dif-card dif-purple" role="listitem">
+<span aria-hidden="true" class="dif-badge">
+<svg viewbox="0 0 24 24"><path d="M20.9 3.1C14.6 3.6 9.6 6.4 6.2 11.7c-1.9 3-2.7 6.2-2.9 8 .8-.3 2.2-1 3.5-2.3 4.7-4.5 8.2-6.8 12.9-7.6-1.6 1.3-3.6 2.8-5.9 4.4-3.8 2.7-7.5 5.4-9.3 7 2.3.5 6.2-.2 9.8-2 7.3-3.7 9.4-11.2 6.6-18.2z"></path></svg>
+</span>
+<div class="dif-kicker">PLANO</div>
+<div class="dif-label">EXCLUSIVO<br/>PARA <strong>49+</strong> ANOS</div>
+</article>
+<article aria-label="44 unidades próprias" class="dif-card dif-lime" role="listitem">
+<span aria-hidden="true" class="dif-badge">
+<svg viewbox="0 0 24 24"><path d="M20.9 3.1C14.6 3.6 9.6 6.4 6.2 11.7c-1.9 3-2.7 6.2-2.9 8 .8-.3 2.2-1 3.5-2.3 4.7-4.5 8.2-6.8 12.9-7.6-1.6 1.3-3.6 2.8-5.9 4.4-3.8 2.7-7.5 5.4-9.3 7 2.3.5 6.2-.2 9.8-2 7.3-3.7 9.4-11.2 6.6-18.2z"></path></svg>
+</span>
+<div class="dif-big" style="text-align:center">44</div>
+<div class="dif-label" style="text-align:center">UNIDADES<br/>PRÓPRIAS</div>
+</article>
+<article aria-label="Sem surpresa na mensalidade; plano sem coparticipação" class="dif-card dif-purple" role="listitem">
+<span aria-hidden="true" class="dif-badge">
+<svg viewbox="0 0 24 24"><path d="M20.9 3.1C14.6 3.6 9.6 6.4 6.2 11.7c-1.9 3-2.7 6.2-2.9 8 .8-.3 2.2-1 3.5-2.3 4.7-4.5 8.2-6.8 12.9-7.6-1.6 1.3-3.6 2.8-5.9 4.4-3.8 2.7-7.5 5.4-9.3 7 2.3.5 6.2-.2 9.8-2 7.3-3.7 9.4-11.2 6.6-18.2z"></path></svg>
+</span>
+<div class="dif-kicker">MENSALIDADE</div>
+<div class="dif-label">SEM COPARTICIPAÇÃO</div>
+<div class="dif-sub">sem surpresa na fatura</div>
+</article>
+<article aria-label="Cuidado contínuo" class="dif-card dif-greenD" role="listitem">
+<span aria-hidden="true" class="dif-badge">
+<svg viewbox="0 0 24 24"><path d="M20.9 3.1C14.6 3.6 9.6 6.4 6.2 11.7c-1.9 3-2.7 6.2-2.9 8 .8-.3 2.2-1 3.5-2.3 4.7-4.5 8.2-6.8 12.9-7.6-1.6 1.3-3.6 2.8-5.9 4.4-3.8 2.7-7.5 5.4-9.3 7 2.3.5 6.2-.2 9.8-2 7.3-3.7 9.4-11.2 6.6-18.2z"></path></svg>
+</span>
+<div class="dif-kicker">CUIDADO</div>
+<div class="dif-label">CONTÍNUO</div>
+<div class="dif-sub">equipe multiprofissional</div>
+</article>
+<article aria-label="Unidades e rede no RJ" class="dif-card dif-greenD" role="listitem">
+<span aria-hidden="true" class="dif-badge">
+<svg viewbox="0 0 24 24"><path d="M20.9 3.1C14.6 3.6 9.6 6.4 6.2 11.7c-1.9 3-2.7 6.2-2.9 8 .8-.3 2.2-1 3.5-2.3 4.7-4.5 8.2-6.8 12.9-7.6-1.6 1.3-3.6 2.8-5.9 4.4-3.8 2.7-7.5 5.4-9.3 7 2.3.5 6.2-.2 9.8-2 7.3-3.7 9.4-11.2 6.6-18.2z"></path></svg>
+</span>
+<div class="dif-kicker">UNIDADES</div>
+<div class="dif-label">PRÓPRIAS (RJ)</div>
+<div class="dif-sub">Rio de Janeiro e região</div>
+</article>
+<article aria-label="Coleta de exames no domicílio" class="dif-card dif-lime" role="listitem">
+<span aria-hidden="true" class="dif-badge">
+<svg viewbox="0 0 24 24"><path d="M20.9 3.1C14.6 3.6 9.6 6.4 6.2 11.7c-1.9 3-2.7 6.2-2.9 8 .8-.3 2.2-1 3.5-2.3 4.7-4.5 8.2-6.8 12.9-7.6-1.6 1.3-3.6 2.8-5.9 4.4-3.8 2.7-7.5 5.4-9.3 7 2.3.5 6.2-.2 9.8-2 7.3-3.7 9.4-11.2 6.6-18.2z"></path></svg>
+</span>
+<div class="dif-kicker">COLETA</div>
+<div class="dif-label">EXAMES NO<br/>DOMICÍLIO</div>
+<div class="dif-sub">mais comodidade para você</div>
+</article>
+</div>
+<div class="difs-cta">
+<a class="difs-btn" href="#cta-whats" rel="noopener">Ver rede no Rio de Janeiro</a>
+</div>
+</section>
+<!-- DESTAQUES -->
+<section aria-label="Destaques" class="features-section" id="destaques">
+<div class="features-container">
+<article class="feature-card">
+<h3>Cuidado humanizado</h3>
+<p>Planos pensados para a melhor idade, com atendimento acolhedor e foco em acompanhamento contínuo.</p>
+</article>
+<article class="feature-card">
+<h3>Atendimento consultivo especializado</h3>
+<p>Orientação personalizada para comparar a linha MedSênior com foco em rede credenciada, perfil de uso e atendimento no Rio de Janeiro.</p>
+</article>
+<article class="feature-card">
+<h3>Rede no Rio de Janeiro</h3>
+<p>Atendimento no Rio de Janeiro com foco em hospitais credenciados, unidades próprias e suporte voltado à melhor idade.</p>
+</article>
+</div>
+</section>
+<section aria-label="Benefícios visuais MedSênior" class="gallery-section">
+<div class="gallery-container">
+<h2 class="gallery-title">Mais praticidade e conforto com a MedSênior</h2>
+<p class="gallery-desc">Uma seção visual para destacar a experiência do beneficiário, a coleta domiciliar e a facilidade de acompanhar tudo com mais comodidade no dia a dia.</p>
+<div class="gallery-grid">
+<article class="gallery-card">
+<img alt="Coleta domiciliar MedSênior" src="assets/img/galeria/imagem_secao_imagens1.jpeg"/>
+</article>
+<article class="gallery-card">
+<img alt="Acesso aos resultados on-line" src="assets/img/galeria/imagem_secao_imagens2.jpeg"/>
+</article>
+<article class="gallery-card">
+<img alt="Conforto para realizar exames laboratoriais" src="assets/img/galeria/imagem_secao_imagens3.jpeg"/>
+</article>
+</div>
+</div>
+</section>
+<!-- DIFERENCIAIS MEDSÊNIOR -->
+<!-- SERVIÇOS / ESPECIALIDADES -->
+<section aria-label="Serviços e especialidades" class="plans-section" id="planos">
+<div class="plans-container">
+<div aria-roledescription="carousel" class="plans-slider" tabindex="0">
+<button aria-label="Anterior" class="nav-btn prev">❮</button>
+<ul aria-live="polite" class="track" id="services-track" role="list">
+<li class="slide">
+<article class="card">
+<img alt="" class="card-img" src="assets/img/cards/card-consultas-e-exames.png"/>
+<div class="card-body">
+<h3 class="card-title">Consultas e Exames</h3>
+<p class="card-text">Clínico geral e especialidades com encaminhamento ágil e rede diagnóstica parceira no RJ, conforme o plano.</p>
+<a class="card-link" href="#cta-whats">Saiba mais</a>
+</div>
+</article>
+</li>
+<li class="slide">
+<article class="card">
+<img alt="" class="card-img" src="assets/img/cards/card-pronto-atendimento.png"/>
+<div class="card-body">
+<h3 class="card-title">Pronto Atendimento</h3>
+<p class="card-text">Atendimento de urgência e emergência em rede parceira, conforme cobertura contratada no RJ.</p>
+<a class="card-link" href="#cta-whats">Saiba mais</a>
+</div>
+</article>
+</li>
+<li class="slide">
+<article class="card">
+<img alt="" class="card-img" src="assets/img/cards/card-prevencao-e-bem-estar.png"/>
+<div class="card-body">
+<h3 class="card-title">Prevenção e Bem-estar</h3>
+<p class="card-text">Programas voltados à melhor idade, oficinas de saúde e acompanhamento contínuo.</p>
+<a class="card-link" href="#cta-whats">Saiba mais</a>
+</div>
+</article>
+</li>
+<li class="slide">
+<article class="card">
+<img alt="" class="card-img" src="assets/img/cards/card-internacoes-e-cirurgias.png"/>
+<div class="card-body">
+<h3 class="card-title">Internações e Cirurgias</h3>
+<p class="card-text">Rede hospitalar parceira para procedimentos conforme regras do plano e rede contratada no RJ.</p>
+<a class="card-link" href="#cta-whats">Saiba mais</a>
+</div>
+</article>
+</li>
+<li class="slide">
+<article class="card">
+<img alt="" class="card-img" src="assets/img/cards/card-saude-da-mulher-e-do-homem.png"/>
+<div class="card-body">
+<h3 class="card-title">Saúde da Mulher e do Homem</h3>
+<p class="card-text">Prevenção, rastreios e acompanhamento de rotina com especialistas da rede, conforme o plano.</p>
+<a class="card-link" href="#cta-whats">Saiba mais</a>
+</div>
+</article>
+</li>
+</ul>
+<button aria-label="Próximo" class="nav-btn next">❯</button>
+</div>
+<div aria-label="Indicadores" class="dots" role="tablist"></div>
+</div>
+</section>
+<!-- REDE / HOSPITAIS -->
+<section aria-label="Hospitais e clínicas" class="rede-section" id="cobertura">
+<div class="rede-container">
+<h2 class="rede-title">Rede credenciada MedSênior – Rio de Janeiro</h2>
+<p class="rede-desc">Abaixo, uma seleção organizada de hospitais credenciados e unidades próprias da MedSênior no Rio de Janeiro. A disponibilidade pode variar por plano e deve ser confirmada no Guia Médico oficial.</p>
+<section aria-label="Hospitais e Unidades da Rede" class="side-hospitals">
+<div class="side-hospitals__head">
+<h2 style="font-size:18px;margin:0">Hospitais credenciados e unidades próprias</h2>
+<div>
+<button aria-label="Anterior" class="sh-btn prev">‹</button>
+<button aria-label="Próximo" class="sh-btn next">›</button>
+</div>
+</div>
+<div class="side-hospitals__track" id="hospitals-track" role="list" tabindex="0">
+<article class="sh-card">
+<img src="assets/img/hospitais/procor.png" alt="Hospital Procor" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital Procor</h3>
+<p>Rio de Janeiro • Hospital credenciado citado pela MedSênior como alternativa de urgência, emergência e internação, conforme o plano.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/panamericano.png" alt="Hospital Pan Americano" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital Pan Americano</h3>
+<p>Rio de Janeiro • Opção credenciada para urgência, emergência e internação clínica e cirúrgica, conforme a elegibilidade do plano.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/marioleoni.png" alt="Hospital Mario Lioni" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital Mario Lioni</h3>
+<p>Duque de Caxias • Hospital credenciado na rede MedSênior para atendimento hospitalar, conforme a categoria contratada.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/pasteur.png" alt="Hospital Pasteur" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital Pasteur</h3>
+<p>Rio de Janeiro • Unidade hospitalar credenciada para urgência, emergência e internações, conforme o plano.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/santalucia.png" alt="Hospital e Maternidade Santa Lucia" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital e Maternidade Santa Lucia</h3>
+<p>Rio de Janeiro • Hospital credenciado para internação clínica e cirúrgica, conforme rede e acomodação contratadas.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/clinicasjacarepagua.png" alt="Hospital de Clínicas de Jacarepaguá" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital de Clínicas de Jacarepaguá</h3>
+<p>Jacarepaguá • Opção credenciada de urgência e emergência para determinadas linhas do plano no RJ.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/qualipanema.png" alt="Quali Ipanema" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Quali Ipanema</h3>
+<p>Ipanema • Atendimento credenciado para urgência, emergência e internação, conforme categoria do plano.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/casadesaude.png" alt="Casa de Saúde São José" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Casa de Saúde São José</h3>
+<p>Rio de Janeiro • Hospital de referência disponível em linhas específicas da rede MedSênior.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/nossasenhoracarmo.png" alt="Casa de Saúde Nossa Senhora do Carmo" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Casa de Saúde Nossa Senhora do Carmo</h3>
+<p>Rio de Janeiro • Unidade credenciada com atendimento hospitalar, conforme o plano contratado.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/saolucas.png" alt="Hospital São Lucas" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital São Lucas</h3>
+<p>Copacabana • Hospital credenciado em planos selecionados da MedSênior no Rio de Janeiro.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/casadeportugal.png" alt="Hospital Casa de Portugal" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital Casa de Portugal</h3>
+<p>Rio de Janeiro • Opção credenciada para urgência, emergência e internação, conforme a linha do plano.</p>
+</div>
+</article>
+<article class="sh-card">
+<img src="assets/img/hospitais/iraja.png" alt="Hospital de Irajá Quatro Amigos" class="sh-card__img"/>
+<div class="sh-card__body">
+<h3>Hospital de Irajá Quatro Amigos</h3>
+<p>Irajá • Hospital credenciado para atendimento hospitalar conforme a cobertura contratada.</p>
+</div>
+</article>
+</div>
+</section>
+<section aria-label="Regiões atendidas no RJ" class="capitais-section">
+<div class="capitais-container">
+<h3 class="capitais-title">Atendimento no Rio de Janeiro</h3>
+<p class="capitais-sub">Fale com um especialista para simular o plano ideal e entender qual categoria da MedSênior faz mais sentido para o seu perfil no Rio de Janeiro.</p>
+<div class="capitais-cta">
+<a class="cap-cta" href="https://wa.me/5521998210234?text=Ol%C3%A1%2C%20quero%20simular%20um%20plano%20da%20MedS%C3%AAnior%20no%20Rio%20de%20Janeiro." rel="noopener" target="_blank">Simular plano agora</a>
+</div>
+<div class="capitais-grid">
+<article class="cap-card">
+<div class="cap-left">
+<div class="cap-city">Rio de Janeiro (Capital)</div>
+<div class="cap-desc">Atendimento para beneficiários da capital com suporte consultivo para entender rede, categoria e elegibilidade da MedSênior.</div>
+</div>
+<a class="cap-cta" href="https://wa.me/5521998210234?text=Ol%C3%A1%2C%20quero%20simular%20um%20plano%20da%20MedS%C3%AAnior%20para%20o%20Rio%20de%20Janeiro%20(Capital)." rel="noopener" target="_blank">Simular plano agora</a>
+</article>
+
+<article class="cap-card">
+<div class="cap-left">
+<div class="cap-city">Zona Sul e Centro</div>
+<div class="cap-desc">Análise do plano ideal para quem busca praticidade de atendimento, rotina médica e facilidade de deslocamento nessas regiões.</div>
+</div>
+<a class="cap-cta" href="https://wa.me/5521998210234?text=Ol%C3%A1%2C%20quero%20simular%20um%20plano%20da%20MedS%C3%AAnior%20para%20a%20Zona%20Sul%20ou%20Centro%20do%20Rio." rel="noopener" target="_blank">Simular plano agora</a>
+</article>
+
+<article class="cap-card">
+<div class="cap-left">
+<div class="cap-city">Barra, Jacarepaguá e Zona Oeste</div>
+<div class="cap-desc">Compare a linha mais adequada para quem prefere atendimento na Zona Oeste e quer avaliar rede credenciada e unidades próprias.</div>
+</div>
+<a class="cap-cta" href="https://wa.me/5521998210234?text=Ol%C3%A1%2C%20quero%20simular%20um%20plano%20da%20MedS%C3%AAnior%20para%20a%20Zona%20Oeste%20do%20Rio." rel="noopener" target="_blank">Simular plano agora</a>
+</article>
+
+<article class="cap-card">
+<div class="cap-left">
+<div class="cap-city">Niterói e Grande Rio</div>
+<div class="cap-desc">Verificação de disponibilidade e encaixe do plano para quem está em Niterói, Baixada ou municípios próximos.</div>
+</div>
+<a class="cap-cta" href="https://wa.me/5521998210234?text=Ol%C3%A1%2C%20quero%20simular%20um%20plano%20da%20MedS%C3%AAnior%20para%20Niter%C3%B3i%20ou%20Grande%20Rio." rel="noopener" target="_blank">Simular plano agora</a>
+</article>
+</div>
+</div>
+</section>
+<p class="rede-desc" style="margin-top:18px">
+      Confirme a rede atualizada no
+      <a href="https://guiamedico.medsenior.com.br/" rel="noopener" style="color:#0c7e66;text-decoration:underline" target="_blank">Guia Médico MedSênior</a>
+      antes de contratar.
+    </p>
+</div>
+</section>
+<!-- FORMULÁRIO -->
+<section aria-label="Formulário de cotação" class="quote-section" id="contratar">
+<div style="max-width:400px;width:100%">
+<h2 class="form-title" style="text-align:center;font-weight:800">Receba uma cotação personalizada</h2>
+<form class="quote-form" id="formCotacao" novalidate="">
+<label><input name="nome" placeholder="Nome completo *" required="" type="text"/></label>
+<label><input inputmode="tel" name="whatsapp" placeholder="WhatsApp *" required="" type="tel"/></label>
+<label><input name="email" placeholder="E-mail *" required="" type="email"/></label>
+<label><input name="cidade_estado" placeholder="Cidade e Estado *" required="" type="text"/></label>
+<label><input name="cnpj" placeholder="CNPJ (se houver)" type="text"/></label>
+<label><input min="1" name="quantidade" placeholder="Quantidade de pessoas *" required="" type="number"/></label>
+<label><textarea name="idades" placeholder="Idade de cada pessoa (separar por vírgula) *" required="" rows="2"></textarea></label>
+<fieldset class="radio-inline">
+<legend>Você possui Plano Atual?</legend>
+<label class="radio-option"><input name="possui_plano" required="" type="radio" value="Sim"/><span>Sim</span></label>
+<label class="radio-option"><input name="possui_plano" type="radio" value="Não"/><span>Não</span></label>
+</fieldset>
+<button class="btn-submit" type="submit">Solicitar cotação</button>
+</form>
+</div>
+</section>
+<!-- CTA WhatsApp -->
+<section class="quote-section" id="cta-whats" style="text-align:center">
+<div>
+<h2 style="font-size:22px;color:var(--ink);margin-bottom:12px">Solicite sua cotação com Jonatas Barbosa</h2>
+<a class="btn-cta" href="https://wa.me/5521998210234?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20do%20Plano%20MedS%C3%AAnior%20para%20o%20Rio%20de%20Janeiro%20(RJ)." rel="noopener" target="_blank">Falar no WhatsApp</a>
+</div>
+</section>
+<!-- RODAPÉ -->
+<footer class="site-footer">
+<div class="footer-container" style="max-width:1180px;align-items:flex-start;gap:28px;">
+<div class="footer-logos" style="flex-direction:column;align-items:flex-start;gap:14px;">
+<img alt="Logo MedSênior" class="footer-logo white" height="50" loading="lazy" src="assets/img/logos/logo-rodape-med-senior.png" width="180"/>
+</div>
+<div class="footer-info" style="text-align:left;max-width:420px;">
+<p><strong>Jonatas Barbosa</strong></p>
+<p>Consultor autorizado</p>
+<p>Super Qualidade Adm, Consult. Corretagem de Seguros</p>
+<p><strong>CNPJ:</strong> 01.972.645/0001-77</p>
+<p><strong>Endereço:</strong> Rua da Assembleia 58 - 8° andar - Centro - RJ</p>
+<p><strong>WhatsApp:</strong> <a href="https://wa.me/5521998210234" rel="nofollow" style="color:#fff;text-decoration:none" target="_blank">(21) 99821-0234</a></p>
+</div>
+<div class="footer-info" style="text-align:left;max-width:320px;">
+<p><strong>MedSênior no Rio de Janeiro</strong></p>
+<p>Foco em rede credenciada hospitalar e atendimento orientado à melhor idade.</p>
+<p>Confirme sempre a disponibilidade final no Guia Médico oficial da operadora.</p>
+</div>
+</div>
+
+  <div style="margin-top:14px;text-align:center;"><a href="politica-de-privacidade.html" style="font-weight:700;">Política de Privacidade</a></div>
+</footer>
+<!-- Botão WhatsApp flutuante -->
+<a aria-label="Abrir conversa no WhatsApp" class="whatsapp-button" href="https://wa.me/5521998210234?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20rede%20credenciada%20da%20MedS%C3%AAnior%20no%20Rio%20de%20Janeiro." rel="noopener" target="_blank">
+<img alt="WhatsApp" height="30" loading="lazy" src="https://img.icons8.com/color/48/000000/whatsapp.png" width="30"/>
+</a>
+<script>
+/* Menu mobile */
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.nav');
+  toggle?.addEventListener('click',()=>nav.classList.toggle('active'));
+});
+
+/* Dots e navegação manual (carrossel de serviços) */
+(function(){
+  const slider=document.querySelector('.plans-slider');
+  if(!slider) return;
+  const track=slider.querySelector('#services-track');
+  const slides=[...slider.querySelectorAll('.slide')];
+  const btnPrev=slider.querySelector('.prev');
+  const btnNext=slider.querySelector('.next');
+  const dotsWrap=document.querySelector('.dots');
+
+  slides.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='dot';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label', `Ir para o slide ${i+1}`);
+    b.addEventListener('click',()=>goTo(i));
+    dotsWrap.appendChild(b);
+  });
+
+  function slideW(){
+    const s=getComputedStyle(track);
+    const gap=parseInt(s.columnGap||s.gap)||0;
+    return slides[0].getBoundingClientRect().width+gap
+  }
+  function idx(){return Math.round(track.scrollLeft/slideW())}
+  function goTo(i){track.scrollTo({left:i*slideW(),behavior:'smooth'});updateDots(i)}
+  function updateDots(i){[...dotsWrap.children].forEach((d,k)=>d.setAttribute('aria-selected',k===i))}
+  btnPrev.addEventListener('click',()=>goTo(Math.max(0,idx()-1)));
+  btnNext.addEventListener('click',()=>goTo(Math.min(slides.length-1,idx()+1)));
+  track.addEventListener('scroll',()=>updateDots(idx()));
+  updateDots(0);
+})();
+
+/* ===== Autoplay infinito (robusto) =====
+   - Hospitais: duplica invisível p/ loop perfeito
+   - Serviços: SEM duplicar (mantém dots corretos) */
+function enableInfiniteAutoScroll(track, {pxPerSec=60, pauseOnHover=true, duplicate=false}={}){
+  if(!track) return ()=>{};
+  if(duplicate && !track.dataset.duplicated){
+    const frag=document.createDocumentFragment();
+    [...track.children].forEach(el=>frag.appendChild(el.cloneNode(true)));
+    track.appendChild(frag);
+    track.dataset.duplicated='true';
+  }
+  track.classList.add('is-autoplay');
+  let raf=null, lastTs=0, paused=false, pointerDown=false;
+  const getLoopSize = () => duplicate ? (track.scrollWidth/2) : track.scrollWidth;
+
+  function step(ts){
+    if(paused || pointerDown || document.hidden){
+      lastTs=ts; raf=requestAnimationFrame(step); return;
+    }
+    if(!lastTs) lastTs=ts;
+    const dt=(ts-lastTs)/1000; lastTs=ts;
+    const delta=pxPerSec*dt;
+    track.scrollLeft += delta;
+
+    const loopSize = getLoopSize();
+    if(duplicate){
+      if(track.scrollLeft >= loopSize){ track.scrollLeft -= loopSize; }
+    }else{
+      if(track.scrollLeft + track.clientWidth >= track.scrollWidth - 1){ track.scrollLeft = 0; }
+    }
+    raf=requestAnimationFrame(step);
+  }
+
+  if(pauseOnHover){
+    track.addEventListener('mouseenter',()=>paused=true);
+    track.addEventListener('mouseleave',()=>paused=false);
+    track.addEventListener('focusin',()=>paused=true);
+    track.addEventListener('focusout',()=>paused=false);
+  }
+  track.addEventListener('pointerdown',()=>{pointerDown=true;});
+  track.addEventListener('pointerup',()=>{pointerDown=false;});
+  track.addEventListener('pointercancel',()=>{pointerDown=false;});
+  track.addEventListener('touchstart',()=>{pointerDown=true;},{passive:true});
+  track.addEventListener('touchend',()=>{pointerDown=false;});
+
+  raf=requestAnimationFrame(step);
+  return ()=>cancelAnimationFrame(raf);
+}
+
+/* Hospitais – autoplay com duplicação para loop perfeito */
+(function(){
+  const wrap=document.querySelector('.side-hospitals');
+  if(!wrap) return;
+  const track=wrap.querySelector('#hospitals-track');
+  const prev=wrap.querySelector('.sh-btn.prev');
+  const next=wrap.querySelector('.sh-btn.next');
+  const cardGap=12;
+  const step=()=>track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + cardGap : 280;
+  prev.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+  next.addEventListener('click',()=>track.scrollBy({left: step(),behavior:'smooth'}));
+  enableInfiniteAutoScroll(track,{pxPerSec:60,pauseOnHover:true,duplicate:true});
+})();
+
+/* Serviços – autoplay sem duplicar (mantém dots) */
+(function(){
+  const track=document.querySelector('#services-track');
+  if(!track) return;
+  enableInfiniteAutoScroll(track,{pxPerSec:60,pauseOnHover:true,duplicate:false});
+})();
+
+/* Form -> WhatsApp (SP / Jonatas Barbosa) */
+(function(){
+  const form=document.getElementById('formCotacao');
+  if(!form) return;
+
+  const PHONE='5521998210234';
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    const data={
+      nome:form.nome.value.trim(),
+      whatsapp:form.whatsapp.value.trim(),
+      email:form.email.value.trim(),
+      cidade_estado:form.cidade_estado.value.trim(),
+      cnpj:form.cnpj?.value.trim()||'',
+      qtd:form.quantidade.value.trim(),
+      idades:form.idades.value.trim(),
+      possui:(form.querySelector('input[name="possui_plano"]:checked')||{}).value||'Não informado'
+    };
+
+    if(!data.nome||!data.whatsapp||!data.email||!data.cidade_estado||!data.qtd||!data.idades){
+      alert('Preencha os campos obrigatórios.');
+      return;
+    }
+
+    const msgRaw =
+`Olá, gostaria de uma cotação do Plano de Saúde MedSênior para Rio de Janeiro (RJ). Minhas informações:
+• Nome: ${data.nome}
+• WhatsApp: ${data.whatsapp}
+• E-mail: ${data.email}
+• Cidade/Estado: ${data.cidade_estado}
+• CNPJ: ${data.cnpj || '—'}
+• Pessoas no plano: ${data.qtd}
+• Idades: ${data.idades}
+• Já possui plano? ${data.possui}
+
+Atendimento: Super Qualidade Adm, Consult. Corretagem de Seguros`;
+
+    const utm='utm_source=site&utm_medium=form&utm_campaign=cotacao_medsenior_rj';
+    const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(msgRaw)}&${utm}`;
+    window.open(url,'_blank','noopener');
+  });
+})();
+</script>
+<script>
+(function(){
+  const form = document.getElementById('heroCotacaoForm');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const nome = form.nome.value.trim();
+    const whatsapp = form.whatsapp.value.trim();
+    const email = form.email.value.trim();
+    const observacoes = form.observacoes.value.trim();
+    if(!nome || !whatsapp || !email){
+      alert('Preencha nome, WhatsApp e e-mail.');
+      return;
+    }
+    const msg = encodeURIComponent(
+      `Olá, gostaria de solicitar uma cotação da MedSênior no Rio de Janeiro.
+` +
+      `Nome: ${nome}
+` +
+      `WhatsApp: ${whatsapp}
+` +
+      `E-mail: ${email}
+` +
+      `Observações: ${observacoes || 'Não informado'}`
+    );
+    window.open(`https://wa.me/5521998210234?text=${msg}`, '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>

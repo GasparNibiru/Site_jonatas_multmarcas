@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR" x-data x-init="$store.site.init()">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planos de Saúde Amil para Empresas — Rio de Janeiro</title>
+  <meta name="description" content="Solicite cotação dos planos de saúde Amil para empresas no Rio de Janeiro. Compare rede hospitalar de excelência, diferenciais de cobertura e receba atendimento pelo WhatsApp.">
+  <style>
+    html, body { scroll-behavior: smooth; }
+    summary::-webkit-details-marker { display: none; }
+    details { transition: box-shadow 0.2s ease; }
+
+    @keyframes pulseScale {
+      0%   { transform: scale(1);   box-shadow: 0 0 0 0 rgba(0,117,255,0.45); }
+      70%  { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(0,117,255,0); }
+      100% { transform: scale(1);   box-shadow: 0 0 0 0 rgba(0,117,255,0); }
+    }
+    .fab-pulse { animation: pulseScale 2.2s ease-in-out infinite; }
+  </style>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2F3CFF',
+            primaryDark: '#151A6A',
+            accent: '#FFC933',
+            ink: '#0F172A',
+            mist: '#F5F7FA',
+            success: '#16a34a',
+            warn: '#b45309'
+          },
+          boxShadow: { soft: '0 10px 25px rgba(0,0,0,0.08)' }
+        }
+      }
+    }
+  </script>
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.0/dist/cdn.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KN5YRWDDTY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KN5YRWDDTY');
+</script>
+</head>
+<body class="bg-mist text-ink antialiased">
+
+  <!-- Header -->
+  <header class="bg-white shadow-soft sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/img/logos/amil-logo-header.png"
+             alt="Amil Saúde"
+             class="h-10 w-auto object-contain">
+        <div class="hidden sm:block">
+          <p class="text-xs text-ink/60 leading-tight">Planos empresariais Amil</p>
+          <p class="text-xs text-ink/60 leading-tight">Atendimento para empresas no Rio de Janeiro</p>
+        </div>
+      </div>
+
+      <!-- Navegação desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#hospitais" class="hover:text-primary">Hospitais</a>
+        <a href="#planos" class="hover:text-primary">Planos</a>
+        <a href="#procedimentos" class="hover:text-primary">Coberturas</a>
+        <a href="#carencias" class="hover:text-primary">Carências</a>
+        <a href="#faq" class="hover:text-primary">FAQ</a>
+      </nav>
+
+      <!-- Ações: CTA (redireciona Whats) + menu mobile -->
+      <div class="flex items-center gap-2">
+        <button
+           class="md:inline-flex hidden px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryDark"
+           @click="$store.site.openCTAWhats()">
+           Fazer cotação
+        </button>
+
+        <!-- Botão menu mobile -->
+        <button class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-ink/10"
+                @click="$store.site.ui.mobileMenuOpen = !$store.site.ui.mobileMenuOpen"
+                :aria-expanded="$store.site.ui.mobileMenuOpen"
+                aria-label="Abrir menu">
+          <svg xmlns="https://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown do menu mobile -->
+    <div x-show="$store.site.ui.mobileMenuOpen" x-transition.origin.top class="md:hidden border-t border-ink/10 bg-white">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid gap-3 text-sm">
+        <a href="#hospitais" class="py-2" @click="$store.site.ui.mobileMenuOpen=false">Hospitais</a>
+        <a href="#planos" class="py-2" @click="$store.site.ui.mobileMenuOpen=false">Planos</a>
+        <a href="#procedimentos" class="py-2" @click="$store.site.ui.mobileMenuOpen=false">Coberturas</a>
+        <a href="#carencias" class="py-2" @click="$store.site.ui.mobileMenuOpen=false">Carências</a>
+        <a href="#faq" class="py-2" @click="$store.site.ui.mobileMenuOpen=false">FAQ</a>
+        <button
+          class="py-2 font-semibold text-white bg-primary rounded-lg text-center"
+          @click.prevent="$store.site.openCTAWhats(); $store.site.ui.mobileMenuOpen=false">
+          Fazer cotação
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero: banner local -->
+  <section class="relative w-full min-h-[70vh] md:min-h-[100vh] overflow-hidden" id="topo" aria-label="Planos Amil para empresas">
+    <!-- Se sua imagem for JPG, troque para: imagem-banner.jpg -->
+    <img
+      src="assets/img/banners/imagem-banner.png"
+      alt="Planos para empresas Amil Saúde"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <h1 class="sr-only">Planos de Saúde Amil para Empresas no Rio de Janeiro</h1>
+  </section>
+
+  <!-- HOSPITAIS (2ª seção) -->
+  <section id="hospitais" class="max-w-7xl mx-auto px-4 py-12">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold">Hospitais de referência Amil no Rio de Janeiro</h2>
+        <p class="text-ink/70 text-sm">
+          Filtre por <strong>cidade</strong> ou pesquise pelo nome do hospital.
+          <span class="text-ink/60">A disponibilidade pode variar conforme o plano contratado e a elegibilidade da rede.</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 items-center">
+        <select x-model="$store.site.hosp.cidade" class="px-4 py-2 rounded-lg border border-ink/10 bg-white shadow-soft">
+          <option value="">Cidade (todas)</option>
+          <template x-for="c in $store.site.hosp.cidades" :key="c"><option :value="c" x-text="c"></option></template>
+        </select>
+        <input x-model="$store.site.hosp.busca" type="search" placeholder="Buscar por nome..."
+               class="px-4 py-2 rounded-lg border border-ink/10 bg-white shadow-soft min-w-[240px]">
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <template x-for="h in $store.site.hosp.filtrados" :key="h.id">
+        <article class="bg-white rounded-2xl shadow-soft p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="text-lg font-semibold" x-text="h.nome"></h3>
+            <span class="text-xs px-2 py-1 rounded border"
+                  :class="h.rede.includes('Referência') ? 'border-success/30 text-success bg-success/10' : 'border-warn/30 text-warn bg-warn/10'"
+                  x-text="h.rede"></span>
+          </div>
+          <p class="text-sm text-ink/60 mt-1"><span x-text="h.cidade"></span> — <span x-text="h.uf"></span></p>
+          <p class="text-sm text-ink/70 mt-1" x-text="h.endereco"></p>
+          <ul class="text-sm text-ink/80 mt-3 list-disc pl-5 space-y-1">
+            <template x-for="s in h.servicos" :key="s">
+              <li x-text="s"></li>
+            </template>
+          </ul>
+          <div class="mt-5 flex">
+            <button @click="$store.site.openCotacao(h.nome)" class="w-full px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryDark">
+              Cotar com esse hospital
+            </button>
+          </div>
+        </article>
+      </template>
+    </div>
+  </section>
+
+  <!-- PLANOS MAIS PROCURADOS -->
+  <section id="planos" class="bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="flex items-end justify-between flex-wrap gap-3">
+        <h2 class="text-2xl md:text-3xl font-bold">Planos Amil mais procurados</h2>
+        <p class="text-sm text-ink/60">Compare o perfil de rede, abrangência e posicionamento de cada opção Amil com foco na rede hospitalar de excelência do Rio de Janeiro.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        <template x-for="p in $store.site.planos" :key="p.id">
+          <article class="bg-mist rounded-2xl shadow-soft p-5 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-semibold" x-text="p.rotulo"></h3>
+                <p class="text-xs mt-1">
+                  <span class="uppercase bg-white px-2 py-1 rounded border border-ink/10" x-text="p.tipo"></span>
+                </p>
+              </div>
+            </div>
+            <p class="mt-3 text-ink/80"><strong>Perfil:</strong> <span x-text="p.precoDesde"></span></p>
+            <p class="text-sm text-ink/70 mt-1"><strong>Rede:</strong> <span x-text="p.redeResumo"></span></p>
+            <ul class="mt-3 text-sm text-ink/80 list-disc pl-5 space-y-1">
+              <template x-for="b in p.beneficios" :key="b">
+                <li x-text="b"></li>
+              </template>
+            </ul>
+            <div class="mt-5 flex gap-3">
+              <button @click="$store.site.openDetalhes(p)" class="px-4 py-2 bg-white border border-ink/10 rounded-lg hover:bg-white/70">
+                Ver detalhes
+              </button>
+              <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryDark"
+                      @click="$store.site.openCotacao(null, p)">
+                Fazer cotação
+              </button>
+            </div>
+          </article>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES DA REDE -->
+  <section id="tabelas" class="bg-mist">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold mb-2">Perfis Amil com foco em rede hospitalar de excelência</h2>
+      <p class="text-sm text-ink/60">Em vez de preços, veja como cada perfil pode atender empresas que priorizam hospitais de referência no Rio de Janeiro.</p>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <article class="bg-white rounded-2xl shadow-soft p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-semibold">Perfil empresarial com rede premium</h3>
+              <p class="text-xs text-ink/60">Para quem busca acesso qualificado e hospitais de alto padrão</p>
+            </div>
+            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary font-semibold">
+              Rede hospitalar
+            </span>
+          </div>
+          <ul class="space-y-3 text-sm text-ink/80 list-disc pl-5">
+            <li>Foco em hospitais de destaque como Copa Star, Copa D'Or e Quinta D'Or, conforme elegibilidade do plano</li>
+            <li>Indicado para empresas que priorizam percepção de qualidade na assistência</li>
+            <li>Atendimento consultivo para encaixar rede, acomodação e perfil do grupo</li>
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-2xl shadow-soft p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-semibold">Perfil empresarial com rede ampliada</h3>
+              <p class="text-xs text-ink/60">Para quem busca equilíbrio entre hospitais desejados e amplitude de atendimento</p>
+            </div>
+            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary font-semibold">
+              Rede estratégica
+            </span>
+          </div>
+          <ul class="space-y-3 text-sm text-ink/80 list-disc pl-5">
+            <li>Pode contemplar hospitais relevantes como Barra D'Or, Samaritano Botafogo, Glória D'Or e Pró-Cardíaco, conforme rede contratada</li>
+            <li>Boa alternativa para empresas que desejam montar uma solução sob medida</li>
+            <li>Análise personalizada para alinhar necessidades do grupo e hospitais de preferência</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCEDIMENTOS / COBERTURAS -->
+  <section id="procedimentos" class="bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold">Coberturas e especialidades</h2>
+          <p class="text-ink/70 text-sm">A Amil oferece ampla cobertura ambulatorial e hospitalar. Veja alguns exemplos de especialidades e procedimentos.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4">
+        <template x-for="(sec, idx) in $store.site.procedimentos" :key="idx">
+          <details class="bg-mist rounded-2xl shadow-soft p-4 group open:shadow-soft">
+            <summary class="cursor-pointer list-none font-semibold flex items-center justify-between">
+              <span x-text="sec.especialidade"></span>
+              <svg class="w-5 h-5 transition -rotate-90 group-open:rotate-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.25a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08Z" clip-rule="evenodd"/></svg>
+            </summary>
+            <ul class="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-ink/80 list-disc pl-5">
+              <template x-for="item in sec.itens" :key="item">
+                <li x-text="item"></li>
+              </template>
+            </ul>
+          </details>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARÊNCIAS -->
+  <section id="carencias" class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Carências (exemplo para planos empresariais)</h2>
+    <p class="text-ink/70 text-sm">Os prazos abaixo são ilustrativos. As condições exatas podem variar de acordo com o tipo de contrato, CNPJ, número de vidas e regras da Amil/ANS.</p>
+
+    <div class="mt-6 overflow-x-auto">
+      <table class="min-w-full bg-white rounded-2xl shadow-soft">
+        <thead>
+          <tr class="text-left text-sm text-ink/60 border-b">
+            <th class="p-4">Item</th>
+            <th class="p-4">Carência (dias)</th>
+            <th class="p-4">Observações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template x-for="c in $store.site.carencias" :key="c.item">
+            <tr class="border-b last:border-none">
+              <td class="p-4" x-text="c.item"></td>
+              <td class="p-4" x-text="c.dias"></td>
+              <td class="p-4" x-text="c.obs || ''"></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Perguntas frequentes sobre Amil empresarial no Rio de Janeiro</h2>
+    <div class="mt-6 space-y-4">
+      <details class="bg-white rounded-2xl shadow-soft p-4">
+        <summary class="font-semibold cursor-pointer">Quais empresas podem contratar planos Amil?</summary>
+        <p class="mt-2 text-ink/80 text-sm">CNPJs de MEI, ME, EIRELI, Ltda e demais formatos empresariais podem contratar planos Amil, respeitando as regras mínimas de vidas por contrato e a disponibilidade da rede no Rio de Janeiro.</p>
+      </details>
+      <details class="bg-white rounded-2xl shadow-soft p-4">
+        <summary class="font-semibold cursor-pointer">A partir de quantas vidas posso fazer um plano empresarial?</summary>
+        <p class="mt-2 text-ink/80 text-sm">Em geral, a partir de 2 ou 3 vidas já é possível contratar, variando conforme a modalidade. Na cotação, avaliamos a rede hospitalar desejada e a melhor composição para o grupo.</p>
+      </details>
+      <details class="bg-white rounded-2xl shadow-soft p-4">
+        <summary class="font-semibold cursor-pointer">Como funciona a inclusão de dependentes?</summary>
+        <p class="mt-2 text-ink/80 text-sm">Dependentes diretos (cônjuge, filhos, entre outros previstos em contrato) podem ser incluídos seguindo as regras de cada plano e as janelas de movimentação.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-4 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 class="text-2xl font-bold">Pronto para cotar seu plano Amil empresarial no Rio de Janeiro?</h3>
+        <p class="text-white/90">Atendimento consultivo com Jonatas Barbosa, sem compromisso.</p>
+      </div>
+      <button class="px-5 py-3 bg-accent text-ink font-semibold rounded-lg hover:opacity-90"
+              @click="$store.site.openCTAWhats()">
+        Pedir cotação agora
+      </button>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-10 text-sm text-ink/70">
+      <div class="grid md:grid-cols-[2fr,1.2fr,1.6fr] gap-8">
+        <div class="space-y-3">
+          <img src="assets/img/logos/amil-logo-branca-footer.png" alt="Amil Saúde" class="h-8 w-auto object-contain">
+          <p>Planos de saúde empresariais Amil para empresas em Rio de Janeiro. Solicite uma cotação e receba atendimento consultivo especializado com Jonatas Barbosa, com foco em rede hospitalar de excelência no Rio de Janeiro.</p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-semibold text-ink">Consultor</h4>
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold">JB</div>
+            <p class="font-semibold text-ink">Consultor autorizado — Jonatas Barbosa</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-ink">Contato e endereço</h4>
+          <p class="mt-2">Empresa: Super Qualidade Adm, Consult. Corretagem de Seguros</p>
+          <p class="mt-1">CNPJ: 01.972.645/0001-77</p>
+          <p class="mt-1">WhatsApp: (21) 99821-0234</p>
+        </div>
+      <p class="mt-1">Endereço: Rua da Assembleia 58 - 8° andar - Centro - RJ</p>
+        </div>
+      </div>
+      <p class="mt-8 text-xs text-ink/60">&copy; <span id="year"></span> Amil Saúde — Uso ilustrativo. Consulte sempre as condições completas junto à operadora e à ANS.</p>
+    </div>
+  
+  <div style="margin-top:14px;text-align:center;"><a href="politica-de-privacidade.html" style="font-weight:700;">Política de Privacidade</a></div>
+</footer>
+
+  <!-- Botão flutuante WhatsApp (MOBILE) -->
+  <button
+    class="fixed bottom-4 right-4 md:hidden z-40"
+    aria-label="Conversar no WhatsApp"
+    title="Conversar no WhatsApp"
+    @click="$store.site.openCTAWhats()">
+    <div class="relative">
+      <img
+        src="https://agencialungo.com.br/wp-content/uploads/2025/09/iconi-whats.png"
+        alt="Falar no WhatsApp"
+        class="w-16 h-16 rounded-full shadow-soft fab-pulse select-none pointer-events-none"
+        draggable="false"
+        loading="lazy"
+      />
+      <span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-600 rounded-full ring-2 ring-white"></span>
+      <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-red-500/30 animate-ping"></span>
+    </div>
+  </button>
+
+  <!-- Modais -->
+  <div x-show="$store.site.modalDetalhes.aberto" x-transition.opacity class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" @keydown.escape.prevent="$store.site.closeDetalhes()">
+    <div class="bg-white rounded-2xl shadow-soft max-w-xl w-full p-6" @click.outside="$store.site.closeDetalhes()">
+      <h3 class="text-xl font-bold" x-text="$store.site.modalDetalhes.plano?.rotulo || 'Detalhes do plano'"></h3>
+      <div class="mt-3 text-sm text-ink/80 space-y-2">
+        <p><strong>Tipo:</strong> <span x-text="$store.site.modalDetalhes.plano?.tipo"></span></p>
+        <p><strong>Rede:</strong> <span x-text="$store.site.modalDetalhes.plano?.redeResumo"></span></p>
+        <template x-if="$store.site.modalDetalhes.hospital">
+          <p><strong>Hospital sugerido:</strong> <span x-text="$store.site.modalDetalhes.hospital"></span></p>
+        </template>
+        <p class="text-ink/60 text-xs">As informações são ilustrativas e podem mudar conforme a análise da Amil e da ANS.</p>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button class="px-4 py-2 rounded-lg border" @click="$store.site.closeDetalhes()">Fechar</button>
+        <button class="px-4 py-2 rounded-lg bg-primary text-white" @click="$store.site.openCotacao(null, $store.site.modalDetalhes.plano)">Fazer cotação</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cotacao" x-show="$store.site.modalCotacao.aberto" x-transition.opacity class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" @keydown.escape.prevent="$store.site.closeCotacao()">
+    <div class="bg-white rounded-2xl shadow-soft max-w-2xl w-full p-6 overflow-y-auto max-h-[90vh]" @click.outside="$store.site.closeCotacao()">
+      <h3 class="text-xl font-bold">Solicitar cotação Amil empresarial</h3>
+      <p class="text-sm text-ink/70">Preencha seus dados. Usaremos apenas para retorno da proposta de plano de saúde Amil com Jonatas Barbosa.</p>
+
+      <form class="mt-4 grid md:grid-cols-2 gap-4" @submit.prevent="$store.site.enviarCotacao()">
+        <div>
+          <label class="block text-sm font-medium">Nome*</label>
+          <input x-model="$store.site.form.nome" type="text" required class="mt-1 w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+          <label class="block text-sm font-medium">WhatsApp*</label>
+          <input x-model="$store.site.form.whats" type="tel" placeholder="(21) 99821-0234" required class="mt-1 w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+          <label class="block text-sm font-medium">E-mail</label>
+          <input x-model="$store.site.form.email" type="email" class="mt-1 w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Tem CNPJ?*</label>
+          <select x-model="$store.site.form.temCnpj" required class="mt-1 w-full px-3 py-2 border rounded-lg">
+            <option value="">Selecione</option>
+            <option>Sim</option>
+            <option>Não</option>
+          </select>
+        </div>
+        <template x-if="$store.site.form.temCnpj === 'Sim'">
+          <div>
+            <label class="block text-sm font-medium">CNPJ</label>
+            <input x-model="$store.site.form.cnpj" type="text" placeholder="00.000.000/0001-00" class="mt-1 w-full px-3 py-2 border rounded-lg">
+          </div>
+        </template>
+        <div>
+          <label class="block text-sm font-medium">Plano de interesse</label>
+          <select x-model="$store.site.form.plano" class="mt-1 w-full px-3 py-2 border rounded-lg">
+            <option value="">Selecione</option>
+            <template x-for="p in $store.site.planos" :key="p.id">
+              <option :value="p.rotulo" x-text="p.rotulo"></option>
+            </template>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium">Hospital preferido</label>
+          <input x-model="$store.site.form.hospital" type="text" placeholder="Sem preferência" class="mt-1 w-full px-3 py-2 border rounded-lg">
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="font-semibold mt-2">Distribuição de vidas por faixa etária</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mt-2">
+            <template x-for="faixa in $store.site.faixas" :key="faixa.key">
+              <div>
+                <label class="block text-xs text-ink/70" x-text="faixa.rotulo"></label>
+                <input type="number" min="0" class="mt-1 w-full px-2 py-2 border rounded-lg"
+                       x-model.number="$store.site.form.faixas[faixa.key]">
+              </div>
+            </template>
+          </div>
+          <div class="flex items-center gap-3 mt-3">
+            <button type="button" class="px-3 py-2 border rounded-lg" @click="$store.site.calcularVidas()">Calcular total</button>
+            <span class="text-sm">Total de vidas: <strong x-text="$store.site.form.totalVidas"></strong></span>
+          </div>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium">Observações</label>
+          <textarea x-model="$store.site.form.obs" rows="3" class="mt-1 w-full px-3 py-2 border rounded-lg"></textarea>
+        </div>
+
+        <div class="md:col-span-2 flex justify-end gap-3 mt-2">
+          <button type="button" class="px-4 py-2 rounded-lg border" @click="$store.site.closeCotacao()">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-white">Enviar cotação no WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Store / Lógica -->
+  <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.store('site', {
+        ui: { mobileMenuOpen: false },
+
+        // WhatsApp Jonatas Barbosa (apenas dígitos para wa.me)
+        whatsNumberDigits: '5521998210234',
+
+        abrirWhatsComMensagem(msg) {
+          const url = `https://wa.me/${this.whatsNumberDigits}?text=${encodeURIComponent(msg)}`;
+          window.open(url, '_blank', 'noopener');
+        },
+
+        openCTAWhats() {
+          const msg = 'Olá, gostaria de saber mais sobre os planos Amil empresariais no Rio de Janeiro.';
+          this.abrirWhatsComMensagem(msg);
+        },
+
+        // ===== HOSPITAIS AMIL RJ =====
+        hospitais: [
+          {id:'rj-copa-star', nome:'Hospital Copa Star', cidade:'Rio de Janeiro', uf:'RJ', rede:'Referência (sujeito ao plano)', endereco:'Copacabana, Rio de Janeiro - RJ', servicos:['Hospital premium','Internação de alto padrão','Centro cirúrgico e atendimento especializado']},
+          {id:'rj-copa-dor', nome:"Hospital Copa D'Or", cidade:'Rio de Janeiro', uf:'RJ', rede:'Referência (sujeito ao plano)', endereco:'Copacabana, Rio de Janeiro - RJ', servicos:['Pronto atendimento','Internação','Especialidades de alta complexidade']},
+          {id:'rj-quinta-dor', nome:"Hospital Quinta D'Or", cidade:'Rio de Janeiro', uf:'RJ', rede:'Referência (sujeito ao plano)', endereco:'São Cristóvão, Rio de Janeiro - RJ', servicos:['Emergência','Internação','Centro diagnóstico e cirúrgico']},
+          {id:'rj-barra-dor', nome:"Hospital Barra D'Or", cidade:'Rio de Janeiro', uf:'RJ', rede:'Credenciada (sujeito ao plano)', endereco:'Barra da Tijuca, Rio de Janeiro - RJ', servicos:['Urgência e emergência','Internação','Atendimento adulto e pediátrico']},
+          {id:'rj-samaritano', nome:'Hospital Samaritano Botafogo', cidade:'Rio de Janeiro', uf:'RJ', rede:'Credenciada (sujeito ao plano)', endereco:'Botafogo, Rio de Janeiro - RJ', servicos:['Hospital geral','Internação','Especialidades médicas']},
+          {id:'rj-gloria-dor', nome:"Hospital Glória D'Or", cidade:'Rio de Janeiro', uf:'RJ', rede:'Credenciada (sujeito ao plano)', endereco:'Glória, Rio de Janeiro - RJ', servicos:['Atendimento hospitalar','Internação','Exames e especialidades']},
+          {id:'rj-pro-cardiaco', nome:'Hospital Pró-Cardíaco', cidade:'Rio de Janeiro', uf:'RJ', rede:'Credenciada (sujeito ao plano)', endereco:'Botafogo, Rio de Janeiro - RJ', servicos:['Referência em cardiologia','Internação','Alta complexidade']}
+        ],
+
+        procedimentos: [
+          {especialidade:'Atenção à família', itens:['Clínico geral e medicina da família','Pediatria com foco em prevenção','Ginecologia e obstetrícia','Medicina do trabalho']},
+          {especialidade:'Diagnóstico por imagem', itens:['Raio-X digital','Ultrassonografia','Tomografia computadorizada','Ressonância magnética (conforme plano)']},
+          {especialidade:'Exames laboratoriais', itens:['Check-up ocupacional','Exames de rotina','Exames hormonais e específicos']},
+          {especialidade:'Terapias e acompanhamento', itens:['Fisioterapia','Fonoaudiologia','Acompanhamento pré-natal','Programas de saúde crônica']}
+        ],
+
+        carencias: [
+          {item:'Consultas eletivas', dias:'30', obs:'Conforme regras do contrato empresarial.'},
+          {item:'Exames simples', dias:'60', obs:'Ex.: laboratório básico e imagem simples.'},
+          {item:'Exames de alta complexidade', dias:'120', obs:'Tomografia, ressonância, entre outros.'},
+          {item:'Internação eletiva', dias:'180', obs:'Inclui cirurgias programadas.'},
+          {item:'Parto a termo', dias:'300', obs:'Observadas as normas da ANS e da Amil.'}
+        ],
+
+        planos: [
+          {
+            id:'amil-rj-premium',
+            rotulo:'Amil Empresarial RJ Premium',
+            tipo:'Empresarial',
+            precoDesde:'Indicado para empresas que priorizam rede hospitalar de excelência',
+            redeResumo:'Foco em hospitais de referência no Rio de Janeiro',
+            beneficios:[
+              "Pode contemplar hospitais como Copa Star, Copa D'Or e Quinta D'Or, conforme elegibilidade da rede",
+              'Perfil consultivo para quem deseja posicionamento superior de atendimento',
+              'Boa escolha para empresas que valorizam qualidade percebida e assistência diferenciada'
+            ],
+            hospitalSugestaoId:'rj-copa-star'
+          },
+          {
+            id:'amil-rj-ampliado',
+            rotulo:'Amil Empresarial RJ Ampliado',
+            tipo:'Empresarial',
+            precoDesde:'Pensado para equilibrar amplitude de rede e hospitais de destaque',
+            redeResumo:'Rede estratégica com boas opções hospitalares no Rio de Janeiro',
+            beneficios:[
+              "Pode incluir hospitais como Barra D'Or, Samaritano Botafogo e Glória D'Or, conforme produto contratado",
+              'Alternativa para empresas que buscam rede forte sem focar apenas no topo premium',
+              'Análise sob medida para alinhar perfil do grupo e uso esperado'
+            ],
+            hospitalSugestaoId:'rj-barra-dor'
+          },
+          {
+            id:'amil-rj-selecao',
+            rotulo:'Amil Empresarial RJ Seleção',
+            tipo:'Empresarial',
+            precoDesde:'Voltado para uma escolha orientada por necessidade de rede e especialidades',
+            redeResumo:'Montagem consultiva com atenção aos hospitais preferidos no Rio de Janeiro',
+            beneficios:[
+              "Pode direcionar o estudo para hospitais como Pró-Cardíaco, Copa D'Or e Quinta D'Or, conforme elegibilidade",
+              'Útil para empresas com preferência clara por determinados hospitais ou linhas de cuidado',
+              'Atendimento consultivo com Jonatas Barbosa para definição da melhor composição'
+            ],
+            hospitalSugestaoId:'rj-pro-cardiaco'
+          }
+        ],
+
+        hosp: {
+          cidade: '',
+          busca: '',
+          get cidades() {
+            const root = Alpine.store('site');
+            const set = new Set(root.hospitais.map(h => h.cidade));
+            return Array.from(set).sort();
+          },
+          get filtrados() {
+            const root = Alpine.store('site');
+            const q = (this.busca || '').toLowerCase();
+            return root.hospitais.filter(h => {
+              const matchCid = !this.cidade || h.cidade === this.cidade;
+              const matchBusca = !q || [h.nome, h.cidade, h.endereco].join(' ').toLowerCase().includes(q);
+              return matchCid && matchBusca;
+            });
+          }
+        },
+
+        faixas: [
+          { key: 'faixa_0_18', rotulo: '0–18' },
+          { key: 'faixa_19_23', rotulo: '19–23' },
+          { key: 'faixa_24_28', rotulo: '24–28' },
+          { key: 'faixa_29_33', rotulo: '29–33' },
+          { key: 'faixa_34_38', rotulo: '34–38' },
+          { key: 'faixa_39_43', rotulo: '39–43' },
+          { key: 'faixa_44_48', rotulo: '44–48' },
+          { key: 'faixa_49_53', rotulo: '49–53' },
+          { key: 'faixa_54_58', rotulo: '54–58' },
+          { key: 'faixa_59p',  rotulo: '59+' }
+        ],
+        form: {
+          nome: '',
+          whats: '',
+          email: '',
+          temCnpj: '',
+          cnpj: '',
+          plano: '',
+          hospital: '',
+          faixas: {
+            faixa_0_18: 0, faixa_19_23: 0, faixa_24_28: 0, faixa_29_33: 0, faixa_34_38: 0,
+            faixa_39_43: 0, faixa_44_48: 0, faixa_49_53: 0, faixa_54_58: 0, faixa_59p: 0
+          },
+          totalVidas: 0,
+          obs: ''
+        },
+
+        modalDetalhes: { aberto: false, plano: null, hospital: null },
+        modalCotacao:  { aberto: false },
+
+        init() { document.getElementById('year').textContent = new Date().getFullYear(); },
+
+        openDetalhes(plano) {
+          this.modalDetalhes.plano = plano;
+          const hosp = this.hospitais.find(x => x.id === plano.hospitalSugestaoId);
+          this.modalDetalhes.hospital = hosp ? hosp.nome : null;
+          this.modalDetalhes.aberto = true;
+        },
+        closeDetalhes() { this.modalDetalhes.aberto = false; },
+
+        openCotacao(hospitalNome = null, plano = null) {
+          if (hospitalNome) this.form.hospital = hospitalNome;
+          if (plano) this.form.plano = plano.rotulo;
+          this.modalCotacao.aberto = true;
+        },
+        closeCotacao() { this.modalCotacao.aberto = false; },
+
+        calcularVidas() {
+          this.form.totalVidas = Object.values(this.form.faixas)
+            .map(v => parseInt(v || 0, 10))
+            .reduce((a,b) => a+b, 0);
+        },
+
+        validar() {
+          if (!this.form.nome?.trim()) { alert('Informe seu nome.'); return false; }
+          if (!this.form.whats?.trim()) { alert('Informe seu WhatsApp.'); return false; }
+          if (!this.form.temCnpj) { alert('Informe se possui CNPJ.'); return false; }
+          if (this.form.temCnpj === 'Sim' && !this.form.cnpj?.trim()) { alert('Informe o CNPJ.'); return false; }
+          return true;
+        },
+
+        formatarWhatsParaLink(w) {
+          const nums = (w || '').replace(/\D/g, '');
+          if (nums.startsWith('55')) return nums;
+          return '55' + nums;
+        },
+
+        montarMensagem() {
+          const nome = this.form.nome.trim();
+          const plano = this.form.plano ? this.form.plano : 'Plano Amil empresarial';
+          const hospital = this.form.hospital?.trim() ? this.form.hospital.trim() : 'Sem preferência';
+          const cnpjOuNao = this.form.temCnpj === 'Sim' ? (this.form.cnpj?.trim() || 'CNPJ a informar') : 'Não possui CNPJ';
+          const whatsLink = this.formatarWhatsParaLink(this.form.whats);
+          this.calcularVidas();
+          const f = this.form.faixas;
+
+          const linhas = [
+            `Olá, eu me chamo ${nome} e gostaria de realizar uma cotação de plano de saúde Amil empresarial no Rio de Janeiro. Seguem meus dados:`,
+            `- Plano de interesse: ${plano}`,
+            `- Hospital preferido: ${hospital}`,
+            `- Situação do CNPJ: ${cnpjOuNao}`,
+            `- WhatsApp para contato: +${whatsLink}`,
+            `- Total de vidas: ${this.form.totalVidas}`,
+            `- Faixas etárias: 0–18(${f.faixa_0_18}), 19–23(${f.faixa_19_23}), 24–28(${f.faixa_24_28}), 29–33(${f.faixa_29_33}), 34–38(${f.faixa_34_38}), 39–43(${f.faixa_39_43}), 44–48(${f.faixa_44_48}), 49–53(${f.faixa_49_53}), 54–58(${f.faixa_54_58}), 59+(${f.faixa_59p})`
+          ];
+          if (this.form.obs?.trim()) linhas.push(`- Observações: ${this.form.obs.trim()}`);
+          return linhas.join(' \n');
+        },
+
+        enviarCotacao() {
+          if (!this.validar()) return;
+          const msg = this.montarMensagem();
+          this.abrirWhatsComMensagem(msg);
+          this.closeCotacao();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
